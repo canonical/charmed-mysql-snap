@@ -15,12 +15,14 @@ jobs:
     uses: canonical/data-platform-workflows/.github/workflows/lint_workflows.yaml@v56
     permissions:
       contents: read
+    cache-mode: none
 
   lint:
     name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
+    cache-mode: none
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -38,6 +40,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions: {}
+    cache-mode: none
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -65,12 +68,14 @@ jobs:
       build-timeout: 60
     permissions:
       contents: read
+    cache-mode: none
 
   smoke:
     name: Smoke test snap
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
+    cache-mode: none
     needs:
       - lint-workflows
       - lint
@@ -96,6 +101,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
+    cache-mode: none
     needs:
       - lint-workflows
       - lint

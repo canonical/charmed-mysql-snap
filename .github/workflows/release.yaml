@@ -22,6 +22,7 @@ jobs:
       build-timeout: 60
     permissions:
       contents: read
+    cache-mode: none
 
   release:
     name: Release snap
@@ -35,3 +36,4 @@ jobs:
       snap-store-token: ${{ secrets.SNAP_STORE_TOKEN }}
     permissions:
       contents: write  # Needed to create git tags
+    cache-mode: none
